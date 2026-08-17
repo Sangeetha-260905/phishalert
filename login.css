@@ -1,0 +1,232 @@
+/* ============================================
+   LOGIN.CSS — PhishAlert Authentication Page
+   FIXED: input overflow + full background
+   ============================================ */
+
+/* ── Reset box-sizing globally for this page ── */
+.login-wrapper *,
+.login-wrapper *::before,
+.login-wrapper *::after {
+  box-sizing: border-box;
+}
+
+/* ── Page Wrapper — FULL SCREEN ── */
+.login-wrapper {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #0F172A;
+  padding: 24px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow-y: auto;
+}
+
+/* Subtle background glow */
+.login-wrapper::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 25% 25%, rgba(14, 165, 233, 0.1) 0%, transparent 50%),
+    radial-gradient(circle at 75% 75%, rgba(14, 165, 233, 0.06) 0%, transparent 50%);
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ── Auth Card ── */
+.auth-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 40px 36px;
+  width: 100%;
+  max-width: 420px;
+  border: 1px solid #E2E8F0;
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* ── Brand Header ── */
+.auth-brand {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.auth-logo-icon {
+  width: 56px;
+  height: 56px;
+  background: #0F172A;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 14px;
+}
+
+.auth-logo-icon svg {
+  width: 26px;
+  height: 26px;
+  stroke: #0EA5E9;
+  fill: none;
+  stroke-width: 2;
+}
+
+.auth-brand h1 {
+  font-size: 22px;
+  font-weight: 600;
+  color: #0F172A;
+  margin: 0 0 6px 0;
+  letter-spacing: -0.3px;
+}
+
+.auth-brand p {
+  font-size: 13px;
+  color: #64748B;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* ── Form Fields ── */
+.form-group {
+  margin-bottom: 16px;
+  width: 100%;
+}
+
+.form-label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #374151;
+  margin-bottom: 6px;
+}
+
+.input-wrapper {
+  position: relative;
+  width: 100%;
+  display: block;
+}
+
+.input-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  stroke: #94A3B8;
+  fill: none;
+  stroke-width: 1.8;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* THE KEY FIX — box-sizing stops inputs from overflowing */
+.form-input {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px 14px 11px 40px;
+  font-size: 14px;
+  border: 1.5px solid #E2E8F0;
+  border-radius: 10px;
+  color: #0F172A;
+  background: #F8FAFC;
+  outline: none;
+  transition: border-color 0.18s, background 0.18s;
+  font-family: inherit;
+  display: block;
+}
+
+.form-input:focus {
+  border-color: #0EA5E9;
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1);
+}
+
+.form-input::placeholder {
+  color: #94A3B8;
+}
+
+/* ── Submit Button ── */
+.btn-login {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  background: #0F172A;
+  color: #ffffff;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 6px;
+  transition: background 0.18s, transform 0.12s;
+  font-family: inherit;
+  letter-spacing: 0.1px;
+  display: block;
+}
+
+.btn-login:hover { background: #1E293B; }
+.btn-login:active { transform: scale(0.98); }
+.btn-login:disabled { opacity: 0.6; cursor: not-allowed; }
+
+/* ── Footer ── */
+.auth-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-size: 13px;
+  color: #64748B;
+}
+
+.auth-footer-link {
+  background: none;
+  border: none;
+  color: #0284C7;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 0;
+  font-family: inherit;
+}
+
+.auth-footer-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Error / Success Messages ── */
+.auth-error {
+  box-sizing: border-box;
+  width: 100%;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #991B1B;
+  margin-bottom: 14px;
+}
+
+.auth-success {
+  box-sizing: border-box;
+  width: 100%;
+  background: #F0FDF4;
+  border: 1px solid #BBF7D0;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 13px;
+  color: #166534;
+  margin-bottom: 14px;
+}
+
+/* ── Responsive ── */
+@media (max-width: 480px) {
+  .auth-card {
+    padding: 28px 20px;
+    border-radius: 16px;
+  }
+}
